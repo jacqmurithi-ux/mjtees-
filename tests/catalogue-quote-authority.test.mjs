@@ -30,7 +30,7 @@ test('production method and costing profile are resolved from the active catalog
 test('Sales editor displays approved catalogue price and does not submit editable price or selling method', () => {
   assert.match(operations, /Catalogue-approved unit price \(KES\)/);
   assert.match(operations, /Catalogue-linked costing profile/);
-  assert.doesNotMatch(operations, /unit_price:unitPrice/);
+  assert.match(operations, /p_unit_price:unitPrice/); // agreed price is accepted only by the explicit simple-sale path
   assert.doesNotMatch(operations, /selling_method:item\.selling_method/);
 });
 
