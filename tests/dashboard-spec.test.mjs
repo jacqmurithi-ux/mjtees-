@@ -6,13 +6,13 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 test('dashboard separates invoiced sales, payment receipts and invoice balances without double-counting', () => {
   assert.match(app, /from\('quotations'\)/); // customer quote counts only; not sales revenue
-  assert.match(app, /from\('sales_invoices'\)\.select\('id,total,balance,status'\)/);
+  assert.match(app, /from\('sales_invoices'\)\.select\('id,total,balance,status,created_at,sales_invoice_items\(description,line_total\)'\)/);
   assert.match(app, /const sold=\(i\.data\|\|\[\]\)\.reduce\(\(n,x\)=>n\+Number\(x\.total\|\|0\),0\)/);
   assert.match(app, /from\('payments'\)\.select\('id,amount,received_at'\)/);
   assert.match(app, /const received=\(pm\.data\|\|\[\]\)\.reduce\(\(n,x\)=>n\+Number\(x\.amount\|\|0\),0\)/);
   assert.match(app, /const due=\(i\.data\|\|\[\]\)\.reduce\(\(n,x\)=>n\+Number\(x\.balance\|\|0\),0\)/);
-  assert.match(app, /title="Invoiced sales"/);
-  assert.match(app, /title="Cash received"/);
+  assert.match(app, /title="Month sales"/);
+  assert.match(app, /title="Month payments received"/);
   assert.match(app, /title="Outstanding receivables"/);
   assert.match(app, /\['in_production','quality_check'\]/);
   assert.match(app, /purchases-supplierPaid/);
@@ -45,4 +45,15 @@ test('customer directory shows categories, phone fallback, quote counts and cust
   assert.match(app, /customerDetail\.payments/);
   assert.match(app, /Outstanding balance/);
   assert.match(app, /from\('payments'\).*customer_id/s);
+});
+
+test('dashboard monthly and weekly totals use Africa/Nairobi dates and include expenses by category', () => {
+  assert.match(app, /const nairobiKey=/);
+  assert.match(app, /from\('expenses'\)\.select\('id,amount,expense_date,category,description'\)/);
+  assert.match(app, /monthInvoices=/);
+  assert.match(app, /monthExpenses=/);
+  assert.match(app, /weekSales=/);
+  assert.match(app, /Month expenses/);
+  assert.match(app, /Month net \(sales − expenses\)/);
+  assert.match(app, /This month · sales and expenses by activity/);
 });
