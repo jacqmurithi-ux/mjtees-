@@ -1,3 +1,4 @@
+-- Legacy zero-argument overload must be removed to avoid ambiguous RPC resolution.
 drop function if exists public.owner_operational_report();
 
 -- Date-scoped operational reporting. Null bounds preserve the historical all-time report.
