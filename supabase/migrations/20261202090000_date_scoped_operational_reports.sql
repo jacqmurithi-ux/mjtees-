@@ -1,3 +1,5 @@
+drop function if exists public.owner_operational_report();
+
 -- Date-scoped operational reporting. Null bounds preserve the historical all-time report.
 create or replace function public.owner_operational_report(
   p_start_date date default null,
