@@ -44,7 +44,7 @@ test('custom job Quick Sale retains costing, payment and margin controls in the 
   assert.match(operations, /p_costing_profile_id:customProfileId/);
   assert.match(operations, /p_allow_below_floor:quickBelowFloor/);
   assert.match(operations, /p_payment_amount:paid/);
-  assert.match(operations, /Custom job — one-off price/);
+  assert.match(operations, /Custom job — costing required/);
 });
 
 
